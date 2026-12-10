@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083946-CD00-marotti-needleman-sublinear-cycle-edge-completion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C_n$ be the cycle whose vertices are labeled $1,2,\\dots,n$ in cyclic order, and let $T_n=n(n+1)/2$. A simple graph $G$ on these same labeled vertices is complete in the sense of the paper if, for every integer $k$ with $1\\le k\\le T_n$, some nonempty vertex set $S$ induces a connected subgraph of $G$ and satisfies $\\sum_{v\\in S}v=k$.\n\nFor every positive integer $a$, does there exist a natural number $N$ such that for every natural number $n\\ge N$ there is such a complete graph $G$ containing $C_n$ with at most $n/a$ added edges? Equivalently, the number $e=|E(G)\\setminus E(C_n)|$ of added edges must satisfy $ae\\le n$.",
+          "title": "Sublinear edge completion of a consecutively labeled cycle (Marotti–Needleman)",
+          "value": "The bound asks whether the minimum proportion $\\mathrm{mEC}(n)/n$ of added edges tends to zero as the cycle length grows."
+        },
+        "zh": {
+          "statement": "设 $C_n$ 是顶点按环上顺序标为 $1,2,\\dots,n$ 的环，令 $T_n=n(n+1)/2$。若对每个满足 $1\\le k\\le T_n$ 的整数 $k$，都存在一个非空顶点集 $S$，使得 $S$ 在简单图 $G$ 中诱导的子图连通且 $\\sum_{v\\in S}v=k$，则称同一标号顶点集上的 $G$ 满足论文中的完备性。\n\n是否对每个正整数 $a$，都存在自然数 $N$，使得对每个满足 $n\\ge N$ 的自然数 $n$，都有一个包含 $C_n$ 且满足上述完备性的图 $G$，其新增边数至多为 $n/a$？等价地，新增边数 $e=|E(G)\\setminus E(C_n)|$ 须满足 $ae\\le n$。",
+          "title": "顺序标号环的次线性加边补全（Marotti–Needleman）",
+          "value": "这一界询问，随着环长增长，最少新增边数与环长之比 $\\mathrm{mEC}(n)/n$ 是否趋于零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jessica Marotti",
+          "Jonathan Needleman"
+        ],
+        "locator": "§5, printed p. 6 (PDF p. 6), final paragraph before References, on the eventual bound mEC(n) ≤ n/a.",
+        "path": "README.md",
+        "prior_credit": "Marotti and Needleman pose the eventual n/a bound in §5. Their Proposition 1 states a linear upper bound. The cited TrureTuring theorem proves the full eventual bound for every positive integer a.",
+        "revision": "b69276bdfbc78d523068978ac89be4cca125ce9b",
+        "sha256": "4e17339cbc845da18c8e427447584629ed2cebf1e04c0e9932d46a918023e245"
+      },
+      "state": "preparing",
+      "target_digest": "a6f69c6d4b0a2189c8312025fc913814403a74068f554fd36c94af69a2f9b8e5"
+    }
+  }
 }
