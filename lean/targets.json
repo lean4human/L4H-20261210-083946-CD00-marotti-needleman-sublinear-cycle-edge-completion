@@ -24,6 +24,30 @@
           "value": "这一界询问，随着环长增长，最少新增边数与环长之比 $\\mathrm{mEC}(n)/n$ 是否趋于零。"
         }
       },
+      "review": {
+        "boundary_cases": "Thresholds may be raised to at least eight. Both endpoints of the sum interval are included. Singleton witnesses are allowed and the empty set is excluded. Positive denominators give an inclusive integer budget.",
+        "correspondence": {
+          "conclusion": "For each eligible length there exists a complete graph whose added-edge count times a is at most n. Within that graph each required sum has a nonempty connected vertex set with exactly that sum.",
+          "correspondence": "A bound on the minimum is equivalent to a complete supergraph within that bound. The positive denominator converts the budget to multiplication. A connected subgraph on a set exists exactly when the induced graph is connected.",
+          "definitions": "The authors use consecutive cyclic labels and sums over connected vertex sets. Their mEC(n) is the minimum number of edges added to the labeled cycle to realize every integer from one through the triangular total.",
+          "hypotheses": "The denominator is positive and n is at least the threshold for that denominator. The simple witness graph uses the original labeled vertices and retains the original cycle edges.",
+          "reviewer": "site-review-nspLDoDnBTRE8A7Y5HWTTUUayLlP0aZwp-822ICHzmc",
+          "scope": "The target is the positive eventual upper-bound statement. Page 5 separately asks for the exact minimum and Proposition 1 gives a linear upper bound. The paper authors pose the question and the cited fixed TrureTuring theorem proves the eventual bound.",
+          "source_statement": "Section 5, page 6, of arXiv:2610.08889v1 asks whether mEC(n) ≤ n/a for every positive integer a when n is sufficiently large."
+        },
+        "dependencies": "The target uses Mathlib simple graphs and finite sets, natural arithmetic and finite sums. The cited proof is the fixed TrureTuring result of type claim, whose completeness and label definitions unfold to the frozen proposition.",
+        "domains": "The positive integers a and k use natural binders and lower bounds. Length and threshold are natural numbers. The graph is on Fin n with labels one greater than the indices.",
+        "evidence": {
+          "audit_sha256": "aa66a28fed8b1ecf363ea09b3022af6bddd99efa142ca3948522c327cae16ae0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "27324675b1b72ffa89955ac4f70d678b4ff3554a7e95f6ed33374625f835b865"
+        },
+        "nonvacuity": "For each denominator and threshold there are arbitrarily large eligible lengths with many requested sums. Theorem 1 states that the original cycle is incomplete for n at least eight. The paper exhibits a one-edge completion at length eight.",
+        "preparer": "site-publication-b69276bdfbc78d523068978ac89be4cca125ce9b",
+        "reviewer": "site-review-nspLDoDnBTRE8A7Y5HWTTUUayLlP0aZwp-822ICHzmc",
+        "source_sha256": "4e17339cbc845da18c8e427447584629ed2cebf1e04c0e9932d46a918023e245",
+        "target_digest": "a6f69c6d4b0a2189c8312025fc913814403a74068f554fd36c94af69a2f9b8e5"
+      },
       "source": {
         "authors": [
           "Jessica Marotti",
@@ -35,7 +59,7 @@
         "revision": "b69276bdfbc78d523068978ac89be4cca125ce9b",
         "sha256": "4e17339cbc845da18c8e427447584629ed2cebf1e04c0e9932d46a918023e245"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a6f69c6d4b0a2189c8312025fc913814403a74068f554fd36c94af69a2f9b8e5"
     }
   }

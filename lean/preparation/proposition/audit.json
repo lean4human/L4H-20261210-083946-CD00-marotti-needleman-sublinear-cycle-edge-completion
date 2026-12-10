@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequality is inclusive. Raising N to at least eight preserves the eventual property and places all lengths in the range discussed in Section 5.",
+      "clause": "eventual-threshold",
+      "conclusion": "For every eligible length there must exist a graph meeting both the budget and completeness conditions.",
+      "definitions": "Natural numbers represent a, the threshold and lengths. The condition 1 ≤ a selects the positive denominators.",
+      "dependencies": "The existential graph and its three conditions sit inside the consequent of N ≤ n in wishpool_target_prop.",
+      "hypotheses": "The denominator is positive and N ≤ n is the only size premise after the threshold is chosen.",
+      "nonvacuity": "There are arbitrarily large eligible natural lengths for each threshold. The denominator can be one or arbitrarily large.",
+      "quantifiers": "First choose an arbitrary positive integer a, then allow N to depend on a, then require the property for every n at or above N.",
+      "scope_and_credit": "The last paragraph of Section 5 on page 6 asks this question for every positive denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The wraparound edge belongs to the retained cycle. Raising the threshold permits using only lengths at least three.",
+      "clause": "fixed-labeled-supergraph",
+      "conclusion": "The cycle is extended on the same vertices. Simple graphs have undirected edges and exclude loops.",
+      "definitions": "The shared type Fin n has indices from zero through n minus one. The sum uses v.val + 1, so the cyclic order bears labels one through n.",
+      "dependencies": "Mathlib supplies Fin, SimpleGraph, the adjacency inclusion order and cycleGraph. The sum uses the same vertex indices.",
+      "hypotheses": "Graph inclusion requires every adjacency of the original cycle on Fin n to belong to G on that same vertex type.",
+      "nonvacuity": "For n at least eight the graph domain contains the cycle and graphs with extra edges, including the page 5 example at length eight.",
+      "quantifiers": "There is one graph witness per eligible length and denominator. Its cycle and vertex labels are fixed by n.",
+      "scope_and_credit": "Section 2 and the proof of Proposition 1 use the fixed cyclic labeling. Section 5 adds edges to that cycle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted. A fractional n/a bounds the integral count by its floor.",
+      "clause": "new-edge-budget",
+      "conclusion": "For positive a, the integer edge count e satisfies e ≤ n/a exactly when e multiplied by a is at most n.",
+      "definitions": "The difference contains the unordered edges of G outside the cycle. Its ncard is the finite cardinality.",
+      "dependencies": "SimpleGraph.edgeSet and Set.ncard express the finite edge-set difference. Natural multiplication is commutative.",
+      "hypotheses": "The original graph is contained in G, both use the same finite vertex type, and a is positive.",
+      "nonvacuity": "Every candidate graph has a finite added-edge count, and the premise permits positive counts when n is large enough relative to a.",
+      "quantifiers": "Each chosen graph satisfies the budget, and that same graph realizes all the requested sums.",
+      "scope_and_credit": "Page 5 defines mEC(n). The final paragraph on page 6 asks for its eventual upper bound for every positive a.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. The choice of a sufficiently large threshold covers the usual cycle lengths.",
+      "clause": "required-sum-range",
+      "conclusion": "The required sums range from one through the full triangular total, inclusive.",
+      "definitions": "The preceding source sentence defines T_n as n(n+1)/2. The consecutive-integer product is even, so natural division is exact.",
+      "dependencies": "The range is computed in natural arithmetic using the n of Fin n. Its consequent is the connected-set witness.",
+      "hypotheses": "The lower bound excludes zero. Every integer in the stated interval occurs in the corresponding Lean natural range.",
+      "nonvacuity": "For positive lengths the interval contains at least one integer, with many distinct targets for every length at least eight.",
+      "quantifiers": "Each k in the inclusive interval must be realized within the same graph. The witness set may depend on k.",
+      "scope_and_credit": "Section 1 defines the triangular total and required interval. Section 5 retains that interval when augmenting the graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton sets induce connected graphs. The explicit nonempty conjunct excludes the empty set.",
+      "clause": "nonempty-induced-connected-set",
+      "conclusion": "A connected subgraph on the selected vertices exists exactly when the induced graph is connected, because adding edges on that set preserves connectivity.",
+      "definitions": "A Finset is a set of distinct vertices. The induced graph retains all edges of G whose two endpoints belong to the set.",
+      "dependencies": "The proposition uses Finset.Nonempty and SimpleGraph.induce with the finset coerced to a Set.",
+      "hypotheses": "The witness must be nonempty. Connectivity uses the selected vertices and edges in the augmented graph G.",
+      "nonvacuity": "For positive n the label-one vertex gives a singleton connected witness at k = 1.",
+      "quantifiers": "For each k in range there is a possibly different finite subset of the vertices of the same G.",
+      "scope_and_credit": "Section 5 switches from arcs to connected labeled sets on page 5 and defines connected sets on the labeled graph on page 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero contributes label one. The largest index contributes label n. The full set contributes T_n.",
+      "clause": "exact-label-sum",
+      "conclusion": "The sum of the positive integer labels on the selected vertices equals the requested k exactly.",
+      "definitions": "In the prose v denotes the label. In Lean v is an index and the corresponding positive label is v.val + 1.",
+      "dependencies": "BigOperators supplies the finite sum notation and the natural type of v.val fixes the arithmetic type.",
+      "hypotheses": "Each summand comes from a distinct vertex in C. The augmented graph uses the original vertex labels.",
+      "nonvacuity": "The singleton indexed by zero realizes the lower endpoint at all positive lengths, and each label occurs exactly once.",
+      "quantifiers": "For each admissible k the equality concerns the same witness C that is nonempty and induces a connected graph.",
+      "scope_and_credit": "Page 6 defines the label sum C*. The fixed upstream definitions use the same index-to-label map.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27324675b1b72ffa89955ac4f70d678b4ff3554a7e95f6ed33374625f835b865",
+  "repository": "lean4human/L4H-20261210-083946-CD00-marotti-needleman-sublinear-cycle-edge-completion",
+  "reviewer_operation": "site-review-nspLDoDnBTRE8A7Y5HWTTUUayLlP0aZwp-822ICHzmc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clause pairs cover the complete quantifier order, fixed cyclic labels and retained edges, the exact added-edge budget, the inclusive triangular range, the nonempty induced connected witnesses and their exact label sums. They use literal excerpts from the frozen manuscript and Lean target and map to Sections 1, 2 and 5 of the source. The final paragraph of Section 5 poses the eventual upper bound.",
+  "source_digest": "4e17339cbc845da18c8e427447584629ed2cebf1e04c0e9932d46a918023e245",
+  "target_id": "proposition"
+}
