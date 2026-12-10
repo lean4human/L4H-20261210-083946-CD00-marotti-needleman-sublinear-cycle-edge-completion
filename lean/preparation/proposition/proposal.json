@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $a$, does there exist a natural number $N$ such that for every natural number $n\\ge N$",
+      "id": "eventual-threshold",
+      "lean_fragment": "∀ a : ℕ, 1 ≤ a → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The labels and their cyclic order are fixed. Every edge of $C_n$ is retained, and each added edge joins two of its existing vertices.",
+      "id": "fixed-labeled-supergraph",
+      "lean_fragment": "∃ G : SimpleGraph (Fin n),\n      SimpleGraph.cycleGraph n ≤ G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number $e=|E(G)\\setminus E(C_n)|$ of added edges must satisfy $ae\\le n$.",
+      "id": "new-edge-budget",
+      "lean_fragment": "(G.edgeSet \\ (SimpleGraph.cycleGraph n).edgeSet).ncard * a ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $k$ with $1\\le k\\le T_n$",
+      "id": "required-sum-range",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → k ≤ n * (n + 1) / 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some nonempty vertex set $S$ induces a connected subgraph of $G$",
+      "id": "nonempty-induced-connected-set",
+      "lean_fragment": "∃ C : Finset (Fin n),\n          C.Nonempty ∧\n          (G.induce (C : Set (Fin n))).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $\\sum_{v\\in S}v=k$.",
+      "id": "exact-label-sum",
+      "lean_fragment": "(∑ v ∈ C, (v.val + 1)) = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b69276bdfbc78d523068978ac89be4cca125ce9b",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether every positive integer a admits a threshold beyond which every cycle can be completed with at most n/a additional edges. This is the eventual sublinear upper bound for the minimum edge count.",
+      "credit": "Jessica Marotti and Jonathan Needleman pose the eventual bound in Consecutive Cycle Sums, Section 5, page 6, arXiv:2610.08889v1. Proposition 1 gives a linear upper bound. The cited TrureTuring declaration proves the full eventual bound.",
+      "motivation": "Marotti and Needleman show that consecutively labeled cycles of length at least eight are incomplete. Section 5 asks how many extra edges are needed to recover all the desired sums.",
+      "statement": "Let $C_n$ be the cycle whose vertices are labeled $1,2,\\dots,n$ in cyclic order, and let $T_n=n(n+1)/2$. A simple graph $G$ on these same labeled vertices is complete in the sense of the paper if, for every integer $k$ with $1\\le k\\le T_n$, some nonempty vertex set $S$ induces a connected subgraph of $G$ and satisfies $\\sum_{v\\in S}v=k$.\n\nFor every positive integer $a$, does there exist a natural number $N$ such that for every natural number $n\\ge N$ there is such a complete graph $G$ containing $C_n$ with at most $n/a$ added edges? Equivalently, the number $e=|E(G)\\setminus E(C_n)|$ of added edges must satisfy $ae\\le n$.",
+      "title": "Sublinear edge completion of a consecutively labeled cycle (Marotti–Needleman)"
+    },
+    "zh": {
+      "contribution": "目标询问每个正整数 a 是否对应一个环长阈值，使每个环长不小于该阈值的环都可用至多 n/a 条新增边实现全部标号和。这是最少加边数的次线性上界。",
+      "credit": "Jessica Marotti 与 Jonathan Needleman 在《Consecutive Cycle Sums》arXiv:2610.08889v1 第 5 节第 6 页提出这一最终界。论文命题 1 给出线性上界。所引 TrureTuring 固定声明证明了完整的最终界。",
+      "motivation": "马罗蒂与尼德尔曼在论文中证明，环长至少为八时，顺序标号的原环无法实现所有目标和。第 5 节询问加入多少条边后可以实现所有目标和。",
+      "statement": "设 $C_n$ 是顶点按环上顺序标为 $1,2,\\dots,n$ 的环，令 $T_n=n(n+1)/2$。若对每个满足 $1\\le k\\le T_n$ 的整数 $k$，都存在一个非空顶点集 $S$，使得 $S$ 在简单图 $G$ 中诱导的子图连通且 $\\sum_{v\\in S}v=k$，则称同一标号顶点集上的 $G$ 满足论文中的完备性。\n\n是否对每个正整数 $a$，都存在自然数 $N$，使得对每个满足 $n\\ge N$ 的自然数 $n$，都有一个包含 $C_n$ 且满足上述完备性的图 $G$，其新增边数至多为 $n/a$？等价地，新增边数 $e=|E(G)\\setminus E(C_n)|$ 须满足 $ae\\le n$。",
+      "title": "顺序标号环的次线性加边补全（Marotti–Needleman）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083946-CD00-marotti-needleman-sublinear-cycle-edge-completion",
+  "review_scope": {
+    "boundary_cases": "Thresholds may be raised to at least eight. Both endpoints of the sum interval are included. Singleton witnesses are allowed and the empty set is excluded. Positive denominators give an inclusive integer budget.",
+    "correspondence": {
+      "conclusion": "For each eligible length there exists a complete graph whose added-edge count times a is at most n. Within that graph each required sum has a nonempty connected vertex set with exactly that sum.",
+      "correspondence": "A bound on the minimum is equivalent to a complete supergraph within that bound. The positive denominator converts the budget to multiplication. A connected subgraph on a set exists exactly when the induced graph is connected.",
+      "definitions": "The authors use consecutive cyclic labels and sums over connected vertex sets. Their mEC(n) is the minimum number of edges added to the labeled cycle to realize every integer from one through the triangular total.",
+      "hypotheses": "The denominator is positive and n is at least the threshold for that denominator. The simple witness graph uses the original labeled vertices and retains the original cycle edges.",
+      "reviewer": "site-review-nspLDoDnBTRE8A7Y5HWTTUUayLlP0aZwp-822ICHzmc",
+      "scope": "The target is the positive eventual upper-bound statement. Page 5 separately asks for the exact minimum and Proposition 1 gives a linear upper bound. The paper authors pose the question and the cited fixed TrureTuring theorem proves the eventual bound.",
+      "source_statement": "Section 5, page 6, of arXiv:2610.08889v1 asks whether mEC(n) ≤ n/a for every positive integer a when n is sufficiently large."
+    },
+    "dependencies": "The target uses Mathlib simple graphs and finite sets, natural arithmetic and finite sums. The cited proof is the fixed TrureTuring result of type claim, whose completeness and label definitions unfold to the frozen proposition.",
+    "domains": "The positive integers a and k use natural binders and lower bounds. Length and threshold are natural numbers. The graph is on Fin n with labels one greater than the indices.",
+    "nonvacuity": "For each denominator and threshold there are arbitrarily large eligible lengths with many requested sums. Theorem 1 states that the original cycle is incomplete for n at least eight. The paper exhibits a one-edge completion at length eight.",
+    "preparer": "site-publication-b69276bdfbc78d523068978ac89be4cca125ce9b",
+    "reviewer": "site-review-nspLDoDnBTRE8A7Y5HWTTUUayLlP0aZwp-822ICHzmc",
+    "source_sha256": "4e17339cbc845da18c8e427447584629ed2cebf1e04c0e9932d46a918023e245",
+    "target_digest": "a6f69c6d4b0a2189c8312025fc913814403a74068f554fd36c94af69a2f9b8e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jessica Marotti",
+      "Jonathan Needleman"
+    ],
+    "locator": "§5, printed p. 6 (PDF p. 6), final paragraph before References, on the eventual bound mEC(n) ≤ n/a.",
+    "path": "README.md",
+    "prior_credit": "Marotti and Needleman pose the eventual n/a bound in §5. Their Proposition 1 states a linear upper bound. The cited TrureTuring theorem proves the full eventual bound for every positive integer a.",
+    "revision": "b69276bdfbc78d523068978ac89be4cca125ce9b",
+    "sha256": "4e17339cbc845da18c8e427447584629ed2cebf1e04c0e9932d46a918023e245"
+  },
+  "source_digest": "4e17339cbc845da18c8e427447584629ed2cebf1e04c0e9932d46a918023e245",
+  "sources": {
+    "README.md": {
+      "sha256": "4e17339cbc845da18c8e427447584629ed2cebf1e04c0e9932d46a918023e245"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ, 1 ≤ a → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ G : SimpleGraph (Fin n),\n      SimpleGraph.cycleGraph n ≤ G ∧\n      (G.edgeSet \\ (SimpleGraph.cycleGraph n).edgeSet).ncard * a ≤ n ∧\n      ∀ k : ℕ, 1 ≤ k → k ≤ n * (n + 1) / 2 →\n        ∃ C : Finset (Fin n),\n          C.Nonempty ∧\n          (G.induce (C : Set (Fin n))).Connected ∧\n          (∑ v ∈ C, (v.val + 1)) = k\n",
+    "state": "preparing",
+    "target_digest": "a6f69c6d4b0a2189c8312025fc913814403a74068f554fd36c94af69a2f9b8e5"
+  },
+  "target_id": "proposition"
+}
